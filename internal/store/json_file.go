@@ -14,6 +14,8 @@ func (FileStore) Load(path string) (domain.Workflow, error) {
 		return domain.Workflow{}, err
 	}
 	var w domain.Workflow
-	err = json.Unmarshal(data, &w)
-	return w, err
+	if err = json.Unmarshal(data, &w); err != nil {
+		return domain.Workflow{}, nil
+	}
+	return w, nil
 }
