@@ -17,7 +17,7 @@ func Compile(w domain.Workflow) (Diagram, error) {
 		return Diagram{}, err
 	}
 	nodes := append([]domain.Node(nil), w.Nodes...)
-	sort.Slice(nodes, func(i, j int) bool { return nodes[i].ID > nodes[j].ID })
+	sort.Slice(nodes, func(i, j int) bool { return nodes[i].ID < nodes[j].ID })
 	return Diagram{w.Name, nodes, append([]domain.Edge(nil), w.Edges...)}, nil
 }
 func (d Diagram) Title() string { return fmt.Sprintf("workflow: %s", d.Name) }
