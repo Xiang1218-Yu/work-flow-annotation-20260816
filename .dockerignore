@@ -1,0 +1,6 @@
+.git
+tasks/
+*.patch
+*.out
+bin/
+BUG_REPRO.md

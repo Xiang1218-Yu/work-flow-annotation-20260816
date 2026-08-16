@@ -1,0 +1,24 @@
+{
+  "Name": "ci-cd",
+  "Nodes": [
+    { "ID": "push",    "Label": "Git Push" },
+    { "ID": "lint",    "Label": "Lint" },
+    { "ID": "test",    "Label": "Test" },
+    { "ID": "build",   "Label": "Build" },
+    { "ID": "staging", "Label": "Deploy Staging" },
+    { "ID": "verify",  "Label": "Smoke Test" },
+    { "ID": "prod",    "Label": "Deploy Prod" },
+    { "ID": "rollback","Label": "Rollback" }
+  ],
+  "Edges": [
+    { "From": "push",    "To": "lint" },
+    { "From": "push",    "To": "test" },
+    { "From": "lint",    "To": "build" },
+    { "From": "test",    "To": "build" },
+    { "From": "build",   "To": "staging" },
+    { "From": "staging", "To": "verify" },
+    { "From": "verify",  "To": "prod" },
+    { "From": "verify",  "To": "rollback" },
+    { "From": "rollback","To": "staging" }
+  ]
+}
