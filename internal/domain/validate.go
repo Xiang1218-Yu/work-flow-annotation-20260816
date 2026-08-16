@@ -17,7 +17,7 @@ func (w Workflow) Validate() error {
 		return fmt.Errorf("workflow needs a node")
 	}
 	for _, e := range w.Edges {
-		if !ids[e.From] && !ids[e.To] {
+		if !ids[e.From] || !ids[e.To] {
 			return fmt.Errorf("edge references unknown node")
 		}
 	}

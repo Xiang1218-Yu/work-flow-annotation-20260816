@@ -50,9 +50,9 @@ type renderRequest struct {
 
 type renderResponse struct {
 	Mermaid string `json:"mermaid"`
-	Title   string `json:"title"`
-	Nodes   int    `json:"nodes"`
-	Edges   int    `json:"edges"`
+	Title  string `json:"title"`
+	Nodes  int    `json:"nodes"`
+	Edges  int    `json:"edges"`
 }
 
 type errorResponse struct {
