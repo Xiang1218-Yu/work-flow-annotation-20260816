@@ -86,8 +86,8 @@ func (s *Server) handleRender(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, renderResponse{
 		Mermaid: render.Mermaid(diagram),
 		Title:   diagram.Title(),
-		Nodes:   len(diagram.Nodes),
-		Edges:   len(diagram.Nodes),
+		Nodes:   diagram.NodeCount(),
+		Edges:   diagram.EdgeCount(),
 	})
 }
 

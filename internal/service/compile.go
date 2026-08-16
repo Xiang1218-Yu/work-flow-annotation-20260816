@@ -21,3 +21,7 @@ func Compile(w domain.Workflow) (Diagram, error) {
 	return Diagram{w.Name, nodes, append([]domain.Edge(nil), w.Edges...)}, nil
 }
 func (d Diagram) Title() string { return fmt.Sprintf("workflow: %s", d.Name) }
+
+func (d Diagram) NodeCount() int { return len(d.Nodes) }
+
+func (d Diagram) EdgeCount() int { return len(d.Edges) }
