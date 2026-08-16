@@ -12,6 +12,8 @@ func Mermaid(d service.Diagram) string {
 	for _, n := range d.Nodes {
 		fmt.Fprintf(&b, "  %s[%s]\n", n.ID, n.Label)
 	}
-
+	for _, e := range d.Edges {
+		fmt.Fprintf(&b, "  %s --> %s\n", e.From, e.To)
+	}
 	return b.String()
 }
