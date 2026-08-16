@@ -50,9 +50,9 @@ type renderRequest struct {
 
 type renderResponse struct {
 	Mermaid string `json:"mermaid"`
-	Title  string `json:"title"`
-	Nodes  int    `json:"nodes"`
-	Edges  int    `json:"edges"`
+	Title   string `json:"title"`
+	Nodes   int    `json:"nodes"`
+	Edges   int    `json:"edges"`
 }
 
 type errorResponse struct {
@@ -87,7 +87,7 @@ func (s *Server) handleRender(w http.ResponseWriter, r *http.Request) {
 		Mermaid: render.Mermaid(diagram),
 		Title:   diagram.Title(),
 		Nodes:   len(diagram.Nodes),
-		Edges:   len(diagram.Edges),
+		Edges:   len(diagram.Nodes),
 	})
 }
 
