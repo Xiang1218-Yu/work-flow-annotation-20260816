@@ -87,7 +87,7 @@ func (s *Server) handleRender(w http.ResponseWriter, r *http.Request) {
 		Mermaid: render.Mermaid(diagram),
 		Title:   diagram.Title(),
 		Nodes:   len(diagram.Nodes),
-		Edges:   len(diagram.Nodes),
+		Edges:   len(diagram.Edges),
 	})
 }
 
